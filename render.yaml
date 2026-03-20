@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: detailing-planet
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: 20.x
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /opt/render/project/src/data
+    disk:
+      name: site-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1

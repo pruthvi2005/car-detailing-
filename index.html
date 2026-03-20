@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detailing Planet | Premium Car Detailing</title>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Firebase CDN -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- Ensure Vite bundles the app entry so `script.js` side effects run in production. -->
+    <script type="module" src="/src/main.tsx"></script>
+  </head>
+  <body class="bg-premium-black text-white font-sans antialiased">
+    <!-- Navbar -->
+    <nav
+      id="navbar"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 py-4"
+    >
+      <div class="w-full max-w-[1920px] mx-auto px-2 lg:px-[4%] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <img id="nav-logo" src="/logo.jpeg" alt="Detailing Planet Logo" class="h-24 md:h-28 w-auto object-contain drop-shadow-lg transition-all duration-300" />
+        </div>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a
+            href="#"
+            class="text-sm font-medium text-zinc-400 hover:text-white transition-colors uppercase tracking-widest"
+            >Home</a
+          >
+          <a
+            href="#services"
+            class="text-sm font-medium text-zinc-400 hover:text-white transition-colors uppercase tracking-widest"
+            >Services</a
+          >
+          <a
+            href="#gallery"
+            class="text-sm font-medium text-zinc-400 hover:text-white transition-colors uppercase tracking-widest"
+            >Gallery</a
+          >
+          <a
+            href="#packages"
+            class="text-sm font-medium text-zinc-400 hover:text-white transition-colors uppercase tracking-widest"
+            >Packages</a
+          >
+          <a
+            href="#about"
+            class="text-sm font-medium text-zinc-400 hover:text-white transition-colors uppercase tracking-widest"
+            >About</a
+          >
+          <a
+            href="#contact"
+            class="text-sm font-medium text-zinc-400 hover:text-white transition-colors uppercase tracking-widest"
+            >Contact</a
+          >
+          <button
+            class="gold-gradient text-black px-6 py-2 rounded-full font-bold text-sm uppercase tracking-wider hover:scale-105 transition-transform cursor-pointer"
+          >
+            Book Appointment
+          </button>
+        </div>
+
+        <button
+          id="mobile-menu-toggle"
+          class="md:hidden text-white cursor-pointer"
+        >
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div
+        id="mobile-menu"
+        class="hidden absolute top-full left-0 right-0 bg-zinc-950 border-b border-white/10 p-6 flex flex-col gap-4 md:hidden"
+      >
+        <a
+          href="#"
+          class="text-lg font-medium text-zinc-400 hover:text-white transition-colors"
+          >Home</a
+        >
+        <a
+          href="#services"
+          class="text-lg font-medium text-zinc-400 hover:text-white transition-colors"
+          >Services</a
+        >
+        <a
+          href="#gallery"
+          class="text-lg font-medium text-zinc-400 hover:text-white transition-colors"
+          >Gallery</a
+        >
+        <a
+          href="#packages"
+          class="text-lg font-medium text-zinc-400 hover:text-white transition-colors"
+          >Packages</a
+        >
+        <a
+          href="#about"
+          class="text-lg font-medium text-zinc-400 hover:text-white transition-colors"
+          >About</a
+        >
+        <a
+          href="#contact"
+          class="text-lg font-medium text-zinc-400 hover:text-white transition-colors"
+          >Contact</a
+        >
+        <button
+          class="gold-gradient text-black px-6 py-3 rounded-xl font-bold uppercase tracking-wider mt-2"
+        >
+          Book Appointment
+        </button>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Hero -->
+      <section
+        class="relative h-screen flex items-center justify-center overflow-hidden"
+      >
+        <div class="absolute inset-0 z-0">
+          <img
+            id="dyn-heroImage"
+            src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=2070"
+            alt="Luxury Sports Car"
+            class="w-full h-full object-cover"
+            referrerpolicy="no-referrer"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-premium-black"
+          ></div>
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-premium-black via-transparent to-premium-black opacity-60"
+          ></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
+          <div class="reveal">
+            <span
+              id="dyn-heroSubtitle"
+              class="inline-block text-premium-gold font-bold tracking-[0.3em] uppercase text-sm mb-4"
+            >
+              The Art of Automotive Perfection
+            </span>
+            <h1 id="dyn-heroTitle" class="text-5xl md:text-8xl font-black mb-6 leading-tight">
+              PREMIUM CAR <br />
+              <span class="gold-text-gradient">DETAILING STUDIO</span>
+            </h1>
+            <p
+              id="dyn-heroDesc"
+              class="text-zinc-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light tracking-wide"
+            >
+              Protect • Restore • Shine Your Car. Experience the ultimate in
+              automotive care with our bespoke detailing services.
+            </p>
+            <button
+              class="gold-gradient text-black px-8 py-4 rounded-full font-bold text-lg uppercase tracking-wider hover:scale-105 transition-transform"
+            >
+              Book Your Appointment
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce"
+        >
+          <div
+            class="w-6 h-10 border-2 border-white/20 rounded-full flex justify-center p-1"
+          >
+            <div class="w-1 h-2 bg-white rounded-full"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section id="services" class="py-24 px-6 bg-premium-black">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">
+              OUR <span class="text-premium-gold">SERVICES</span>
+            </h2>
+            <div class="w-24 h-1 bg-premium-gold mx-auto mb-6"></div>
+            <p class="text-zinc-400 max-w-2xl mx-auto">
+              We offer a comprehensive range of detailing services designed to
+              protect and enhance your vehicle's appearance.
+            </p>
+          </div>
+
+          <div id="dyn-services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Dynamic Services injected via script.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparison Slider -->
+      <section class="py-24 px-6 bg-zinc-950">
+        <div class="max-w-5xl mx-auto">
+          <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">
+              SEE THE <span class="text-premium-gold">TRANSFORMATION</span>
+            </h2>
+            <p class="text-zinc-400">
+              Slide to compare our paint correction results
+            </p>
+          </div>
+
+          <div
+            id="comparison-container"
+            class="relative aspect-[16/9] rounded-3xl overflow-hidden cursor-col-resize select-none border border-white/10"
+          >
+            <!-- Before Image -->
+            <div class="absolute inset-0">
+              <img
+                id="dyn-beforeImage"
+                src="before detailing 1.jpg"
+                alt="Before Detailing"
+                class="w-full h-full object-cover grayscale opacity-50"
+                referrerpolicy="no-referrer"
+              />
+              <div
+                class="absolute top-4 left-4 bg-black/50 backdrop-blur-md px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest"
+              >
+                Before
+              </div>
+            </div>
+
+            <!-- After Image -->
+            <div
+              id="after-image"
+              class="absolute inset-0"
+              style="clip-path: inset(0 50% 0 0)"
+            >
+              <img
+                id="dyn-afterImage"
+                src="after car 1.jpeg"
+                alt="After Detailing"
+                class="w-full h-full object-cover"
+                referrerpolicy="no-referrer"
+              />
+              <div
+                class="absolute top-4 right-4 bg-premium-gold text-black px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest"
+              >
+                After
+              </div>
+            </div>
+
+            <!-- Slider Handle -->
+            <div
+              id="slider-handle"
+              class="absolute top-0 bottom-0 w-1 bg-premium-gold z-10"
+              style="left: 50%"
+            >
+              <div
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-premium-gold rounded-full flex items-center justify-center shadow-2xl"
+              >
+                <div class="flex gap-1">
+                  <div class="w-1 h-4 bg-black/30 rounded-full"></div>
+                  <div class="w-1 h-4 bg-black/30 rounded-full"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery -->
+      <section id="gallery" class="py-24 px-6 bg-premium-black">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">
+              PORTFOLIO <span class="text-premium-gold">GALLERY</span>
+            </h2>
+            <div class="w-24 h-1 bg-premium-gold mx-auto mb-6"></div>
+            <p class="text-zinc-400">
+              Explore our work and see the remarkable transformations we achieve
+              for our clients.
+            </p>
+          </div>
+
+          <div id="dyn-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dynamic Gallery Items injected via script.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Packages -->
+      <section id="packages" class="py-24 px-6 bg-zinc-950">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">
+              SERVICE <span class="text-premium-gold">PACKAGES</span>
+            </h2>
+            <div class="w-24 h-1 bg-premium-gold mx-auto mb-6"></div>
+            <p class="text-zinc-400 max-w-2xl mx-auto">
+              Choose from our carefully curated packages designed to meet
+              every need and budget.
+            </p>
+          </div>
+
+          <div id="dyn-packages-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Dynamic Packages injected via script.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="py-24 px-6 bg-premium-black">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">
+              CLIENT <span class="text-premium-gold">TESTIMONIALS</span>
+            </h2>
+            <div class="w-24 h-1 bg-premium-gold mx-auto mb-6"></div>
+            <p class="text-zinc-400 max-w-2xl mx-auto">
+              Don't just take our word for it - hear what our satisfied clients
+              have to say.
+            </p>
+          </div>
+
+          <div class="max-w-4xl mx-auto">
+            <div class="bg-zinc-900 border border-white/10 rounded-3xl p-8 md:p-12">
+              <div class="flex flex-col md:flex-row gap-8 items-center">
+                <div class="flex-shrink-0">
+                  <img
+                    id="testimonial-image"
+                    src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&q=80&w=200"
+                    alt="Client"
+                    class="w-24 h-24 rounded-full object-cover border-4 border-premium-gold"
+                  />
+                </div>
+                <div class="flex-1 text-center md:text-left">
+                  <div class="flex justify-center md:justify-start mb-4">
+                    <i id="testimonial-rating" class="flex gap-1">
+                      <!-- Rating stars will be injected here -->
+                    </i>
+                  </div>
+                  <p id="testimonial-review" class="text-zinc-300 text-lg mb-6 italic">
+                    "The attention to detail is unmatched. My Porsche looks better
+                    than the day I picked it up from the showroom."
+                  </p>
+                  <div>
+                    <div id="testimonial-name" class="text-xl font-bold text-white mb-1">
+                      James Wilson
+                    </div>
+                    <div id="testimonial-car" class="text-premium-gold">
+                      Porsche 911 GT3
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex justify-center gap-4 mt-8">
+                <button
+                  id="prev-testimonial"
+                  class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-premium-gold hover:text-black transition-colors"
+                >
+                  <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+                <button
+                  id="next-testimonial"
+                  class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-premium-gold hover:text-black transition-colors"
+                >
+                  <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Instagram Feed -->
+      <section class="py-24 px-6 bg-zinc-950">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">
+              FOLLOW US ON <span class="text-premium-gold">INSTAGRAM</span>
+            </h2>
+            <div class="w-24 h-1 bg-premium-gold mx-auto mb-6"></div>
+            <p class="text-zinc-400 max-w-2xl mx-auto mb-8">
+              Stay updated with our latest work and behind-the-scenes content
+              by following us on Instagram.
+            </p>
+            <a
+              id="dyn-socialInstagramBtnUrl"
+              href="https://instagram.com"
+              class="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-full font-bold hover:scale-105 transition-transform"
+            >
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+              <span id="dyn-socialInstagramHandle">@detailingplanet_studio</span>
+            </a>
+          </div>
+
+          <div id="dyn-instagram-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            <!-- Dynamic Instagram feed injected via script.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="py-24 px-6 bg-premium-black">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">
+              GET IN <span class="text-premium-gold">TOUCH</span>
+            </h2>
+            <div class="w-24 h-1 bg-premium-gold mx-auto mb-6"></div>
+            <p class="text-zinc-400 max-w-2xl mx-auto">
+              Ready to give your car the premium treatment it deserves?
+              Contact us today to schedule your appointment.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div>
+              <h3 class="text-2xl font-bold mb-8 text-premium-gold">
+                Visit Our Studio
+              </h3>
+              <div class="space-y-6">
+                <div class="flex items-start gap-4">
+                  <div class="w-12 h-12 rounded-xl bg-premium-gold/10 flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="map-pin" class="w-6 h-6 text-premium-gold"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-white mb-1">Address</h4>
+                    <p id="dyn-contactAddress" class="text-zinc-400">
+                      kgf car detailing planet
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="w-12 h-12 rounded-xl bg-premium-gold/10 flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="phone" class="w-6 h-6 text-premium-gold"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-white mb-1">Phone</h4>
+                    <a id="dyn-contactPhone" href="tel:123456789" class="text-premium-gold hover:text-white/80 transition-colors">
+                      123456789
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="w-12 h-12 rounded-xl bg-premium-gold/10 flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="mail" class="w-6 h-6 text-premium-gold"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-white mb-1">Email</h4>
+                    <a id="dyn-contactEmail" href="mailto:info@detailingplanet.com" class="text-premium-gold hover:text-white/80 transition-colors">
+                      info@detailingplanet.com
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-8">
+                <h4 class="font-bold text-white mb-4">Follow Us</h4>
+                <div class="flex gap-4">
+                  <a
+                    id="dyn-socialInstagramUrl"
+                    href="#"
+                    class="w-12 h-12 rounded-xl border border-white/10 flex items-center justify-center hover:bg-premium-gold hover:text-black transition-all"
+                    ><i data-lucide="instagram" class="w-5 h-5"></i
+                  ></a>
+                  <a
+                    id="dyn-socialFacebookUrl"
+                    href="#"
+                    class="w-12 h-12 rounded-xl border border-white/10 flex items-center justify-center hover:bg-premium-gold hover:text-black transition-all"
+                    ><i data-lucide="facebook" class="w-5 h-5"></i
+                  ></a>
+                  <a
+                    id="dyn-socialTwitterUrl"
+                    href="#"
+                    class="w-12 h-12 rounded-xl border border-white/10 flex items-center justify-center hover:bg-premium-gold hover:text-black transition-all"
+                    ><i data-lucide="twitter" class="w-5 h-5"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-2xl font-bold mb-8 text-premium-gold">
+                Book Your Appointment
+              </h3>
+              <form id="booking-form" class="space-y-6">
+                <div>
+                  <label class="block text-sm text-zinc-400 mb-2">Full Name</label>
+                  <input type="text" id="b-name" required class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-premium-cyan outline-none transition-colors">
+                </div>
+                <div>
+                  <label class="block text-sm text-zinc-400 mb-2">Phone Number</label>
+                  <input type="tel" id="b-phone" required class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-premium-cyan outline-none transition-colors">
+                </div>
+                <div>
+                  <label class="block text-sm text-zinc-400 mb-2">Car Model</label>
+                  <input type="text" id="b-car" required class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-premium-cyan outline-none transition-colors">
+                </div>
+                <div>
+                  <label class="block text-sm text-zinc-400 mb-2">Service Type</label>
+                  <select id="b-service" class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-premium-cyan outline-none transition-colors appearance-none">
+                    <option value="Premium Detailing">Premium Detailing</option>
+                    <option value="Ceramic Coating">Ceramic Coating</option>
+                    <option value="PPF Installation">PPF Installation</option>
+                    <option value="Interior Deep Clean">Interior Deep Clean</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm text-zinc-400 mb-2">Preferred Date</label>
+                  <input type="date" id="b-date" required class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-premium-cyan outline-none transition-colors">
+                </div>
+                <button type="submit" id="b-submit" class="w-full bg-premium-cyan hover:bg-cyan-600 text-white font-bold py-4 rounded-lg transition-colors">Confirm Booking</button>
+                <p id="b-success" class="text-green-500 text-sm font-medium mt-2 hidden text-center">Appointment booked successfully! We will contact you soon.</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-white/5 pt-24 pb-12 px-6">
+      <div class="max-w-7xl mx-auto">
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20"
+        >
+          <div class="col-span-1 md:col-span-1">
+            <div class="flex items-center gap-2 mb-6">
+              <img src="/logo.jpeg" alt="Detailing Planet Logo" class="h-16 w-auto object-contain drop-shadow-lg rounded" />
+            </div>
+            <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+              The premier destination for luxury automotive detailing. We
+              combine passion with precision to deliver unmatched results.
+            </p>
+            <div class="flex gap-4">
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-premium-gold hover:text-black transition-all"
+                ><i data-lucide="instagram" class="w-5 h-5"></i
+              ></a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-premium-gold hover:text-black transition-all"
+                ><i data-lucide="facebook" class="w-5 h-5"></i
+              ></a>
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-premium-gold hover:text-black transition-all"
+                ><i data-lucide="twitter" class="w-5 h-5"></i
+              ></a>
+            </div>
+          </div>
+
+          <div>
+            <h4
+              class="text-white font-bold mb-6 uppercase tracking-widest text-sm"
+            >
+              Services
+            </h4>
+            <ul class="space-y-4">
+              <li>
+                <a
+                  href="#services"
+                  class="text-zinc-500 hover:text-white transition-colors text-sm flex items-center gap-2 group"
+                  >Ceramic Coating
+                  <i
+                    data-lucide="arrow-up-right"
+                    class="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity"
+                  ></i
+                ></a>
+              </li>
+              <li>
+                <a
+                  href="#services"
+                  class="text-zinc-500 hover:text-white transition-colors text-sm flex items-center gap-2 group"
+                  >PPF Installation
+                  <i
+                    data-lucide="arrow-up-right"
+                    class="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity"
+                  ></i
+                ></a>
+              </li>
+              <li>
+                <a
+                  href="#services"
+                  class="text-zinc-500 hover:text-white transition-colors text-sm flex items-center gap-2 group"
+                  >Interior Detailing
+                  <i
+                    data-lucide="arrow-up-right"
+                    class="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity"
+                  ></i
+                ></a>
+              </li>
+              <li>
+                <a
+                  href="#services"
+                  class="text-zinc-500 hover:text-white transition-colors text-sm flex items-center gap-2 group"
+                  >Paint Correction
+                  <i
+                    data-lucide="arrow-up-right"
+                    class="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity"
+                  ></i
+                ></a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4
+              class="text-white font-bold mb-6 uppercase tracking-widest text-sm"
+            >
+              Company
+            </h4>
+            <ul class="space-y-4">
+              <li>
+                <a
+                  href="#about"
+                  class="text-zinc-500 hover:text-white transition-colors text-sm flex items-center gap-2 group"
+                  >About Us
+                  <i
+                    data-lucide="arrow-up-right"
+                    class="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity"
+                  ></i
+                ></a>
+              </li>
+              <li>
+                <a
+                  href="#gallery"
+                  class="text-zinc-500 hover:text-white transition-colors text-sm flex items-center gap-2 group"
+                  >Our Gallery
+                  <i
+                    data-lucide="arrow-up-right"
+                    class="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity"
+                  ></i
+                ></a>
+              </li>
+              <li>
+                <a
+                  href="#contact"
+                  class="text-zinc-500 hover:text-white transition-colors text-sm flex items-center gap-2 group"
+                  >Contact
+                  <i
+                    data-lucide="arrow-up-right"
+                    class="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity"
+                  ></i
+                ></a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4
+              class="text-white font-bold mb-6 uppercase tracking-widest text-sm"
+            >
+              Legal
+            </h4>
+            <ul class="space-y-4">
+              <li>
+                <a
+                  href="#"
+                  class="text-zinc-600 hover:text-zinc-400 text-xs transition-colors"
+                  >Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-zinc-600 hover:text-zinc-400 text-xs transition-colors"
+                  >Terms of Service</a
+                >
+              </li>
+              <button
+                id="admin-login-btn"
+                class="text-zinc-800 hover:text-white text-xs transition-colors flex items-center gap-1 cursor-pointer"
+                title="Staff Login"
+                >
+                <i data-lucide="lock" class="w-3 h-3"></i> Admin
+              </button>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Secure Admin Dashboard (Hidden by default) -->
+    <div id="secure-admin-dashboard" class="hidden fixed inset-0 z-[200] bg-white overflow-auto">
+      <div class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
+        <!-- Admin Header -->
+        <header class="bg-white border-b border-zinc-200 sticky top-0 z-10 shadow-sm">
+          <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                <i data-lucide="layout" class="w-6 h-6 text-white"></i>
+              </div>
+              <h1 class="text-2xl font-bold text-zinc-900">Admin Dashboard</h1>
+            </div>
+            <button id="admin-logout-btn" class="flex items-center gap-2 px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+              Logout
+            </button>
+          </div>
+        </header>
+
+        <!-- Admin Content -->
+        <main class="max-w-7xl mx-auto px-6 py-8">
+          <!-- Tab Navigation -->
+          <div class="bg-white rounded-xl shadow-sm border border-zinc-200 p-2 mb-8 flex flex-wrap gap-2">
+            <button data-tab="hero" class="tab-btn active px-6 py-3 rounded-lg font-medium text-sm transition-all bg-blue-600 text-white">Global Settings</button>
+            <button data-tab="services" class="tab-btn px-6 py-3 rounded-lg font-medium text-sm transition-all text-zinc-600 hover:bg-zinc-100">Services</button>
+            <button data-tab="packages" class="tab-btn px-6 py-3 rounded-lg font-medium text-sm transition-all text-zinc-600 hover:bg-zinc-100">Packages</button>
+            <button data-tab="reviews" class="tab-btn px-6 py-3 rounded-lg font-medium text-sm transition-all text-zinc-600 hover:bg-zinc-100">Reviews</button>
+            <button data-tab="instagram" class="tab-btn px-6 py-3 rounded-lg font-medium text-sm transition-all text-zinc-600 hover:bg-zinc-100">Instagram</button>
+            <button data-tab="gallery" class="tab-btn px-6 py-3 rounded-lg font-medium text-sm transition-all text-zinc-600 hover:bg-zinc-100">Gallery</button>
+            <button data-tab="appointments" class="tab-btn px-6 py-3 rounded-lg font-medium text-sm transition-all text-zinc-600 hover:bg-zinc-100">Appointments</button>
+          </div>
+
+          <!-- Tab Content Sections -->
+          <div id="admin-content">
+            <!-- Content will be dynamically loaded here -->
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Service Modal -->
+    <div id="service-modal" class="hidden fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-6">
+      <div class="bg-zinc-900 border border-white/10 rounded-2xl w-full max-w-4xl relative">
+        <button id="close-service-modal" class="absolute top-4 right-4 text-white z-10 bg-black/50 p-2 rounded-full hover:bg-black transition-colors"><i data-lucide="x" class="w-6 h-6"></i></button>
+        <div class="w-full md:w-1/2 aspect-video md:aspect-auto md:h-auto min-h-[300px] relative">
+          <img id="sm-image" src="" alt="Service" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 to-transparent md:hidden"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-transparent to-zinc-900 hidden md:block"></div>
+        </div>
+        <div class="w-full md:w-1/2 p-8 flex flex-col justify-center border-l border-white/5">
+          <div class="w-12 h-12 rounded-xl bg-premium-gold/10 flex items-center justify-center mb-6">
+            <i id="sm-icon" data-lucide="shield" class="w-6 h-6 text-premium-gold"></i>
+          </div>
+          <h3 id="sm-title" class="text-3xl font-bold text-white mb-2">Service Title</h3>
+          <p id="sm-price" class="text-premium-gold font-bold text-xl mb-6">Price</p>
+          <p id="sm-desc" class="text-zinc-400 text-sm leading-relaxed mb-6">Description goes here</p>
+          <div class="mb-8">
+            <h4 class="text-white font-bold mb-3 text-sm uppercase tracking-wider">Premium Materials Used:</h4>
+            <div class="flex items-start gap-3 bg-black/30 p-4 rounded-xl border border-white/5">
+              <i data-lucide="box" class="w-5 h-5 text-premium-gold shrink-0 mt-0.5"></i>
+              <p id="sm-materials" class="text-zinc-400 text-sm leading-relaxed">Materials list</p>
+            </div>
+          </div>
+          <button id="sm-book-btn" class="w-full bg-premium-cyan hover:bg-cyan-600 text-white font-bold py-3 rounded-lg transition-colors">Book This Service</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div
+      id="lightbox"
+      class="hidden fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-6"
+    >
+      <button
+        id="close-lightbox"
+        class="absolute top-6 right-6 text-white hover:text-white cursor-pointer"
+      >
+        <i data-lucide="x" class="w-8 h-8"></i>
+      </button>
+      <img
+        id="lightbox-img"
+        src=""
+        alt="Preview"
+        class="max-w-full max-h-full rounded-lg shadow-2xl"
+      />
+    </div>
+
+    <!-- Appointment Modal -->
+    <div id="booking-modal" class="hidden fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-6">
+      <div class="bg-zinc-900 border border-white/10 rounded-2xl w-full max-w-md p-8 relative">
+        <button id="close-modal" class="absolute top-4 right-4 text-zinc-400 hover:text-white"><i data-lucide="x" class="w-6 h-6"></i></button>
+        <h3 class="text-2xl font-bold text-white mb-6">Book an Appointment</h3>
+        <form id="modal-booking-form" class="space-y-4">
+          <div>
+            <label class="block text-sm text-zinc-400 mb-1">Full Name</label>
+            <input type="text" id="mb-name" required class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-2 text-white focus:border-premium-cyan outline-none transition-colors">
+          </div>
+          <div>
+            <label class="block text-sm text-zinc-400 mb-1">Phone Number</label>
+            <input type="tel" id="mb-phone" required class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-2 text-white focus:border-premium-cyan outline-none transition-colors">
+          </div>
+          <div>
+            <label class="block text-sm text-zinc-400 mb-1">Car Model</label>
+            <input type="text" id="mb-car" required class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-2 text-white focus:border-premium-cyan outline-none transition-colors">
+          </div>
+          <div>
+            <label class="block text-sm text-zinc-400 mb-1">Service Type</label>
+            <select id="mb-service" class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-2 text-white focus:border-premium-cyan outline-none transition-colors appearance-none">
+              <option value="Premium Detailing">Premium Detailing</option>
+              <option value="Ceramic Coating">Ceramic Coating</option>
+              <option value="PPF Installation">PPF Installation</option>
+              <option value="Interior Deep Clean">Interior Deep Clean</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm text-zinc-400 mb-1">Preferred Date</label>
+            <input type="date" id="mb-date" required class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-2 text-white focus:border-premium-cyan outline-none transition-colors">
+          </div>
+          <button type="submit" id="mb-submit" class="w-full mt-6 bg-premium-cyan hover:bg-cyan-600 text-white font-bold py-3 rounded-lg transition-colors">Confirm Booking</button>
+          <p id="mb-success" class="text-green-500 text-sm font-medium mt-2 hidden text-center">Appointment booked successfully! We will contact you soon.</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- `script.js` is now imported by `src/main.tsx` so it is included in production builds. -->
+  </body>
+</html>
