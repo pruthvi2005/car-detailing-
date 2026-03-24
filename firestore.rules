@@ -1,0 +1,86 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: appointments
+    // Fields: name, email, phone, serviceId, date, time, status, createdAt
+    //
+    // Collection: services
+    // Fields: name, description, price, imageUrl, order
+    //
+    // Document: settings/main
+    // Fields: heroTitle, heroSubtitle, primaryColor, secondaryColor, accentColor, logoUrl
+    //
+    // ===============================================================
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' || 
+         (request.auth.token.email == "pruthvireddy618@gmail.com" && request.auth.token.email_verified == true));
+    }
+
+    function isValidAppointment(data) {
+      return data.keys().hasAll(['name', 'email', 'phone', 'serviceId', 'date', 'time', 'status', 'createdAt']) &&
+             data.name is string && data.name.size() > 0 && data.name.size() < 100 &&
+             data.email is string && data.email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$") &&
+             data.phone is string && data.phone.size() > 5 && data.phone.size() < 20 &&
+             data.serviceId is string &&
+             data.date is string && data.date.matches("^\\d{4}-\\d{2}-\\d{2}$") &&
+             data.time is string &&
+             data.status in ['pending', 'confirmed', 'completed', 'cancelled'] &&
+             data.createdAt is string;
+    }
+
+    function isValidService(data) {
+      return data.keys().hasAll(['name', 'description', 'price', 'imageUrl', 'order']) &&
+             data.name is string && data.name.size() > 0 && data.name.size() < 100 &&
+             data.description is string && data.description.size() > 0 && data.description.size() < 1000 &&
+             data.price is number && data.price >= 0 &&
+             data.imageUrl is string && data.imageUrl.matches("^https?://.*") &&
+             data.order is int;
+    }
+
+    function isValidSettings(data) {
+      return data.keys().hasAll(['heroTitle', 'heroSubtitle', 'primaryColor', 'secondaryColor', 'accentColor']) &&
+             data.heroTitle is string && data.heroTitle.size() > 0 && data.heroTitle.size() < 200 &&
+             data.heroSubtitle is string && data.heroSubtitle.size() > 0 && data.heroSubtitle.size() < 500 &&
+             data.primaryColor is string && data.primaryColor.matches("^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$") &&
+             data.secondaryColor is string && data.secondaryColor.matches("^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$") &&
+             data.accentColor is string && data.accentColor.matches("^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$");
+    }
+
+    // Rules
+    match /appointments/{appointmentId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /gallery/{imageId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /services/{serviceId} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidService(request.resource.data);
+    }
+
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidSettings(request.resource.data);
+    }
+
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+      allow write: if isAdmin();
+    }
+  }
+}

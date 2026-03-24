@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-dark: #0B1E33;
+  --color-brand-cyan: #00D4FF;
+  --color-brand-gold: #FFD700;
+  /* Colors used by the static `index.html` pages. */
+  --color-premium-gold: #D4AF37;
+  --color-premium-cyan: #00A3CC;
+  --color-premium-black: #050B14;
+  --color-brand-silver: #C0C0C0;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-dark text-white font-sans antialiased;
+  }
+}
+
+.glass-card {
+  @apply bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl;
+}
+
+.btn-primary {
+  @apply bg-brand-cyan text-brand-dark font-bold py-3 px-6 rounded-xl transition-all hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-outline {
+  @apply border-2 border-brand-cyan text-brand-cyan font-bold py-3 px-6 rounded-xl transition-all hover:bg-brand-cyan hover:text-brand-dark active:scale-95;
+}
+
+.input-field {
+  @apply bg-white/10 border border-white/20 rounded-xl px-4 py-3 outline-none focus:border-brand-cyan transition-all text-white placeholder-white/40;
+}
+
+.label-field {
+  @apply block text-sm font-medium text-white/60 mb-2 ml-1;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-brand-dark;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-white/20 transition-all;
+}
+
+::selection {
+  background: #3b82f6 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+::-moz-selection {
+  background: #3b82f6 !important;
+  color: #fff !important;
+}

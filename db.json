@@ -1,0 +1,196 @@
+{
+  "content": {
+    "heroSubtitle": "The Art of Automotive Perfection",
+    "heroTitle": "PREMIUM CAR DETAILING STUDIO",
+    "heroDesc": "Protect • Restore • Shine Your Car. Experience the ultimate in automotive care with our bespoke detailing services.",
+    "services": [
+      {
+        "id": "1",
+        "title": "Ceramic Coating",
+        "price": "Contact for Price",
+        "icon": "shield",
+        "desc": "Ultra-durable protection that provides a deep gloss and hydrophobic properties.",
+        "materials": "Premium Materials Included",
+        "image": "/uploads/1773905602100-766854810.jpg"
+      },
+      {
+        "id": "2",
+        "title": "PPF Installation",
+        "price": "Contact for Price",
+        "icon": "zap",
+        "desc": "Self-healing paint protection film to guard against rock chips and scratches.",
+        "materials": "Premium Materials Included",
+        "image": "/uploads/1773905610915-94483970.jpg"
+      },
+      {
+        "id": "3",
+        "title": "Interior Detailing",
+        "price": "Contact for Price",
+        "icon": "wind",
+        "desc": "Deep cleaning and conditioning of all interior surfaces for a factory-fresh feel.",
+        "materials": "Premium Materials Included",
+        "image": "/uploads/1773905622704-484831766.jpg"
+      },
+      {
+        "id": "4",
+        "title": "Exterior Detailing",
+        "price": "Contact for Price",
+        "icon": "droplets",
+        "desc": "Meticulous hand wash and decontamination followed by high-quality wax or sealant.",
+        "materials": "Premium Materials Included",
+        "image": "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&q=80&w=800"
+      },
+      {
+        "id": "5",
+        "title": "Paint Correction",
+        "price": "Contact for Price",
+        "icon": "eraser",
+        "desc": "Multi-stage machine polishing to remove swirls, scratches, and oxidation.",
+        "materials": "Premium Materials Included",
+        "image": "/uploads/1773905632823-383569959.jpg"
+      },
+      {
+        "id": "6",
+        "title": "Foam Wash",
+        "price": "Contact for Price",
+        "icon": "sparkles",
+        "desc": "Touchless pre-wash and gentle hand wash using premium pH-balanced soaps.",
+        "materials": "Premium Materials Included",
+        "image": "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&q=80&w=800"
+      }
+    ],
+    "packages": [
+      {
+        "id": "1",
+        "title": "Basic Wash",
+        "price": "₹2,499",
+        "features": [
+          "Hand Wash & Dry",
+          "Wheel & Tire Cleaning",
+          "Interior Vacuum",
+          "Window Cleaning",
+          "Tire Dressing"
+        ],
+        "isPopular": false
+      },
+      {
+        "id": "2",
+        "title": "Premium Detailing",
+        "price": "₹14,999",
+        "features": [
+          "Everything in Basic",
+          "Clay Bar Treatment",
+          "Single Stage Polish",
+          "Interior Steam Cleaning",
+          "Leather Conditioning",
+          "Engine Bay Cleaning"
+        ],
+        "isPopular": true
+      },
+      {
+        "id": "3",
+        "title": "Ultimate Protection",
+        "price": "₹44,999",
+        "features": [
+          "Everything in Premium",
+          "Multi-Stage Correction",
+          "Ceramic Coating (2 Year)",
+          "Interior Ceramic Coating",
+          "Wheel Coating",
+          "Glass Coating"
+        ],
+        "isPopular": false
+      }
+    ],
+    "instagram": [
+      {
+        "id": "1",
+        "image": "https://images.unsplash.com/photo-1597404294360-feeeda04612e?auto=format&fit=crop&q=80&w=400",
+        "likes": "1.2k",
+        "comments": "48"
+      },
+      {
+        "id": "4",
+        "image": "https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&q=80&w=400",
+        "likes": "1.5k",
+        "comments": "52"
+      },
+      {
+        "id": "5",
+        "image": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&q=80&w=400",
+        "likes": "1.8k",
+        "comments": "41"
+      },
+      {
+        "id": "1773911243484",
+        "image": "/uploads/1773911258089-990652683.jpg",
+        "likes": "45k",
+        "comments": "45"
+      }
+    ],
+    "reviews": [
+      {
+        "id": "1",
+        "name": "James Wilson",
+        "car": "Porsche 911 GT3",
+        "review": "The attention to detail is unmatched. My Porsche looks better than the day I picked it up from the showroom. The ceramic coating is incredible.",
+        "rating": 5,
+        "image": "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&q=80&w=200"
+      },
+      {
+        "id": "2",
+        "name": "Sarah Chen",
+        "car": "Tesla Model S Plaid",
+        "review": "Detailing Planet did an amazing job with the PPF installation. You can't even tell it's there, and the peace of mind while driving is worth every rupee.",
+        "rating": 5,
+        "image": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=200"
+      },
+      {
+        "id": "3",
+        "name": "Arjun Mehta",
+        "car": "BMW M4 Competition",
+        "review": "I've tried many studios, but the level of professionalism here is superior. The interior detailing removed stains I thought were permanent. Highly recommended!",
+        "rating": 5,
+        "image": "https://images.unsplash.com/photo-1555212697-194d092e3b8f?auto=format&fit=crop&q=80&w=200"
+      }
+    ],
+    "heroImage": "/uploads/1773906561994-852727344.jpeg",
+    "beforeImage": "/uploads/1773908209688-26220030.jpg",
+    "afterImage": "/uploads/1773907440364-763544894.jpeg",
+    "contactAddress": "",
+    "contactPhone": "",
+    "contactEmail": "",
+    "socialInstagramUrl": "https://www.instagram.com/detailingplanet.kgf?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
+    "socialInstagramHandle": "@detailingplanet.kgf",
+    "socialFacebookUrl": "https://facebook.com",
+    "socialTwitterUrl": "https://twitter.com"
+  },
+  "gallery": [
+    {
+      "id": "1773828527018",
+      "url": "/uploads/1773828526961-578628552.png",
+      "uploadedAt": "2026-03-18T10:08:47.018Z"
+    },
+    {
+      "id": "1773905664465",
+      "url": "/uploads/1773905664446-308353462.jpg",
+      "uploadedAt": "2026-03-19T07:34:24.465Z"
+    },
+    {
+      "id": "1773905670524",
+      "url": "/uploads/1773905670486-725634167.jpg",
+      "uploadedAt": "2026-03-19T07:34:30.532Z"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "1773911143209",
+      "name": "pruthvi",
+      "phone": "96565459",
+      "carModel": "bmw",
+      "serviceType": "Ceramic Coating",
+      "date": "2026-04-10",
+      "createdAt": "2026-03-19T09:05:43.210Z"
+    }
+  ]
+}
